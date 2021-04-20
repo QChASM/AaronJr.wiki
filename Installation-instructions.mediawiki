@@ -30,7 +30,9 @@ Follow [https://docs.microsoft.com/en-us/windows-server/administration/openssh/o
 Follow [https://www.ssh.com/academy/ssh/putty/windows/puttygen these instructions] if using PuTTY.
 
 =Connecting to the FireWorks database server=
-<b>1.</b> [https://docs.mongodb.com/manual/tutorial/create-users/ Create a user for the FireWorks database], or ask your system administrator to do so for you. For example, using the mongo shell to add a user to a database named 'fireworks' (the <code>mongo</code> command may require additional command line options to authenticate properly):
+It may be helpful to try connecting to the [https://materialsproject.github.io/fireworks/installation.html#testing-connection-to-a-remote-server read-only FireWorks test server] first.
+
+<br><b>1.</b> [https://docs.mongodb.com/manual/tutorial/create-users/ Create a user for the FireWorks database], or ask your system administrator to do so for you. For example, using the mongo shell to add a user to a database named 'fireworks' (the <code>mongo</code> command may require additional command line options to authenticate properly):
 ```bash
 $ mongo
 use fireworks
