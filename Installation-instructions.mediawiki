@@ -1,7 +1,34 @@
 AaronJr needs access both to the FireWorks
 
-# Installing dependencies
-* [https://github.com/QChASM/AaronTools.py/wiki/Installation](AaronTools installation)
+= Installing dependencies =
+* Follow [https://github.com/QChASM/AaronTools.py/wiki/Installation AaronTools installation] or simply <code>pip install "AaronTools[extra]"</code>
+* [https://jinja.palletsprojects.com/en/2.11.x/ Jinja2]: <code>pip install Jinja2</code> for script templates (only need to run this command if not using "[extra]" flag to install AaronTools via pip)
+* [https://www.paramiko.org/ Paramiko]: <code>pip install paramiko</code> for file transfer tasks and communicating with a remote HPC
+* [https://matplotlib.org/ Matplotlib]: <code>pip install matplotlib</code> (optional for most tasks, but required to use <code>AaronJr plot</code> command)
+* [https://materialsproject.github.io/fireworks/installation.html FireWorks] <code>pip install FireWorks</code>
+* [https://www.mongodb.com/ MongoDB]: You can either set up locally or via a cloud provider. Details on how to connect using AaronJr are below.
 
+= Connecting with a remote HPC =
+Set up SSH public key authentication and ensure you can SSH into the HPC without providing a password. Do not set a passphrase when creating your key pair (if this is an issue for you, let us know and we will add support for password authentication or public key with passphrase authentication).
 
-# Connecting with a remote HPC
+==Windows== 
+Follow [https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement these instructions] to if using OpenSSH and PowerShell.
+
+Follow [https://www.ssh.com/academy/ssh/putty/windows/puttygen these instructions] to if using PuTTY.
+
+== Mac/Linux ==
+Follow [https://www.ssh.com/academy/ssh/public-key-authentication these instructions], for example:
+On your local computer: 
+```bash
+$ ssh-keygen
+$ ssh-copy-id -i ~/.ssh/id_rsa username@HPC.host.name
+```
+If <code>ssh-copy-id</code> does not work, you can add your public key to the remote computer's list of authorized keys manually.
+```bash
+$ scp ~/.ssh/id_rsa.pub username@HPC.host.name:/home/user/.ssh/add_this_key.pub
+$ ssh user@HPC.host.name
+$ cat ~/.ssh/add_this_key.pub >> ~/.ssh/authorized_keys
+$ rm ~/.ssh/add_this_key.pub
+```
+
+=Connecting to the MongoDB server=
