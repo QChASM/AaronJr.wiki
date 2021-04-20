@@ -30,7 +30,7 @@ Follow [https://docs.microsoft.com/en-us/windows-server/administration/openssh/o
 Follow [https://www.ssh.com/academy/ssh/putty/windows/puttygen these instructions] if using PuTTY.
 
 =Connecting to the FireWorks database server=
-It may be helpful to try connecting to the [https://materialsproject.github.io/fireworks/installation.html#testing-connection-to-a-remote-server read-only FireWorks test server] first.
+It may be helpful to try connecting to the [https://materialsproject.github.io/fireworks/installation.html#testing-connection-to-a-remote-server read-only FireWorks test server] to ensure FireWorks is installed properly. 
 
 <br><b>1.</b> [https://docs.mongodb.com/manual/tutorial/create-users/ Create a user for the FireWorks database], or ask your system administrator to do so for you. For example, using the mongo shell to add a user to a database named 'fireworks' (the <code>mongo</code> command may require additional command line options to authenticate properly):
 ```bash
@@ -46,7 +46,7 @@ db.createUser(
   }
 )
 ```
-You can name the FireWorks database whatever you wish, but note that 'fireworks' will be assumed in any examples provided in this wiki.
+You can name the FireWorks database whatever you wish, but note that 'fireworks' will be used in the code snippets below.
 
 <br><b>2.</b> The command <code>lpad init</code> provided by the FireWorks package can be used to generate the file needed to connect. Alternatively, you can use <code>lpad init --uri</code> to connect with a [https://docs.mongodb.com/manual/reference/connection-string/ URI string] (this is often the easiest method when using a cloud provider for database storage). Save this file to <code>~/.fireworks/my_launchpad.yaml</code> on both your local machine and the HPC. You may want to restrict permissions to this file if password authentication is used, as the password is stored in plain text. Consider using [https://docs.mongodb.com/manual/core/security-x.509/ certificate-based authentication] if this is unacceptable.
 ```bash
