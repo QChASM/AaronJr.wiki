@@ -23,13 +23,13 @@ reaction = cycloaddition
 template = ethene_ozone
 ```
 
-Example: TS structure templates for an asymmetric Heck reaction:
+Example: TS structure templates for an asymmetric Heck reaction
 ```python
 [Reaction]
 reaction = Heck
 template = 2a
 ```
-Recursively loads all template files in <code>$AARONLIB/template_geoms/Heck/2a</code>. Using the directory structure below will allow for selectivity analysis when using the <code>AaronJr results</code> command:
+The snippet above instructs AaronJr to load all template files in <code>$AARONLIB/template_geoms/Heck/2a</code>. Using the directory structure below will allow for selectivity analysis when using the <code>AaronJr results</code> command:
 ```
 $AARONLIB/template_geoms/
   Heck/
