@@ -62,7 +62,8 @@ $ scp ~/.fireworks/my_launchpad.yaml user@HPC.host.name:~/.fireworks/my_launchpa
 ```
 If you are using your local computer as the MongoDB host and you do not have a permanent IP address or DNS lookup name registered, this bash script may be helpful:
 ```bash
-echo "host: mongodb://username:password@$(echo $SSH_CLIENT | awk '{ print $1  }'):27017/fireworks" > $HOME/.fireworks
+ssh_client_ip=$(echo $SSH_CLIENT | awk '{ print $1  }')
+echo "host: mongodb://username:password@${ssh_client_ip}:27017/fireworks" > $HOME/.fireworks
 echo "uri_mode: true" >> $HOME/.fireworks/my_launchpad.yaml
 ```
 On the remote HPC, save this script to a file, <code>chmod 600 /path/to/script.sh</code>, and add <code>source /path/to/script.sh</code> to your <code>~/.bashrc</code> or similar. It will update the YAML file with your local machine's IP address every time you log in to the remote host.
