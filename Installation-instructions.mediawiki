@@ -1,0 +1,7 @@
+AaronJr needs access both to the FireWorks
+
+# Installing dependencies
+* [https://github.com/QChASM/AaronTools.py/wiki/Installation](AaronTools installation)
+
+
+# Connecting with a remote HPC
