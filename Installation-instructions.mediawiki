@@ -1,11 +1,9 @@
-AaronJr needs access both to the FireWorks
-
 = Installing dependencies =
 * Follow [https://github.com/QChASM/AaronTools.py/wiki/Installation AaronTools installation] or simply <code>pip install "AaronTools[extra]"</code>. Be sure to also create your $AARONLIB directory and add any necessary environmental variables, as described [https://github.com/QChASM/AaronTools.py/wiki/Installation#Set_up_environment here (Linux/Mac)] or [https://github.com/QChASM/AaronTools.py/wiki/Installation#environment-setup here (Windows)].
 * [https://jinja.palletsprojects.com/en/2.11.x/ Jinja2]: <code>pip install Jinja2</code> for script template handling (only need to run this command if not using "[extra]" flag to install AaronTools via pip)
 * [https://www.paramiko.org/ Paramiko]: <code>pip install paramiko</code> for file transfer tasks and communicating with a remote HPC
 * [https://matplotlib.org/ Matplotlib]: <code>pip install matplotlib</code> (optional for most tasks, but required to use <code>AaronJr plot</code> command)
-* [https://materialsproject.github.io/fireworks/installation.html FireWorks]: <code>pip install FireWorks</code> needs to be installed on both the computer that will be running AaronJr and the HPC
+* [https://materialsproject.github.io/fireworks/installation.html FireWorks]: <code>pip install FireWorks</code> Needs to be installed on both the computer that will be running AaronJr and the HPC responsible for running the jobs.
 * [https://www.mongodb.com/ MongoDB]: You can either set up locally or via a cloud provider. Details on how to connect using AaronJr are below.
 
 = Connecting with a remote HPC =
@@ -31,7 +29,7 @@ Follow [https://docs.microsoft.com/en-us/windows-server/administration/openssh/o
 
 Follow [https://www.ssh.com/academy/ssh/putty/windows/puttygen these instructions] if using PuTTY.
 
-=Connecting to the MongoDB server=
+=Connecting to the FireWorks database server=
 If you installed MongoDB yourself, you may want to go through the [https://docs.mongodb.com/manual/administration/security-checklist/ security checklist] to enable authentication, review access control options, and create an admin user.
 
 <br><b>1.</b> [https://docs.mongodb.com/manual/tutorial/create-users/ Create a user for the FireWorks database], or ask your system administrator to do so for you. For example, using the mongo shell to add a user to a database named 'fireworks' (the <code>mongo</code> command may require additional command line options to authenticate properly):
@@ -70,6 +68,4 @@ echo "uri_mode: true" >> $HOME/.fireworks/my_launchpad.yaml
 Save this script, <code>chmod 600 /path/to/script.sh</code>, and add <code>source /path/to/script.sh</code> to your <code>~/.bashrc</code> or similar. It will update the YAML file with your local machine's IP address every time you log in to the remote host.
 
 
-<br><b>3.</b> Ensure you can connect to the FireWorks launchpad by running <code>lpad get_wflows</code>. It may be necessary to first run <code>lpad reset</code> if the database has never been used before.
-
-
+<br><b>3.</b> Ensure you can connect to the FireWorks launchpad by running <code>lpad get_wflows</code> on both the machine that will be running AaronJr and the HPC. It may be necessary to first run <code>lpad reset</code> if the database has never been used before.
