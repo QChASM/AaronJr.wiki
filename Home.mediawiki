@@ -1,0 +1,21 @@
+Welcome to the AaronJr wiki!
+
+[[Installation instructions]]
+
+[[Use of template structures]]
+
+[[Queue adapters and executable templates]]
+
+[https://github.com/QChASM/AaronTools.py/wiki/Configuration](Configuration options)
+
+[https://github.com/QChASM/AaronTools.py/wiki/Job-types](Job types)
+
+[[Default configuration (system-wide and user-specific)]]
+
+[[Configuration examples]] How to build workflows for structure optimization other types of computations
+
+[[Interacting with FireWorks]] A brief overview of useful command line tools for interacting with the FireWorks database.
+
+[https://github.com/QChASM/AaronTools.py/wiki/AaronTools-Libraries](The substituent and ligand libraries)
+
+[https://github.com/QChASM/AaronTools.py/wiki/Adding-Structures-to-your-AaronTools-Library](Adding to the AaronTools libraries)
