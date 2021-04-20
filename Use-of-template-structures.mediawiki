@@ -1,0 +1,52 @@
+AaronJr can load template structure files and process modifications to these files by setting the appropriate options in the INI configuration file associated with your workflow.
+
+=Using the [Geometry] section=
+[https://github.com/QChASM/AaronTools.py/wiki/Configuration#Geometry See here]
+
+=Using the [Reaction] section=
+This is used when loading templates from your personal $AARONLIB library. The file structure is as follows:
+* <code>$AARONLIB/template_geoms</code> - the parent directory for storing template files
+* <code>$AARONLIB/template_geoms/<reaction></code> - store template files for similar reaction types here
+* <code>$AARONLIB/template_geoms/<reaction>/<template></code> - optional, but useful to further sub-divide your template files.
+If your template files are for a selective reaction, create R, S, cis, trans, etc. sub-directories within the <code>$AARONLIB/template_geom/<reaction>/<template></code> directory and store your template files accordingly. This will allow AaronJr to include selectivity estimations when displaying results.
+
+Example: Recursively load all template files found in <code>$AARONLIB/template_geoms/cycloaddition</code>.
+```python
+[Reaction]
+reaction = cycloaddition
+```
+
+Example: Recursively load all template files found in <code>$AARONLIB/template_geoms/cycloaddition/ethene_ozone</code>.
+```python
+[Reaction]
+reaction = cycloaddition
+template = ethene_ozone
+```
+
+Example: TS structure templates for an asymmetric Heck reaction:
+```python
+[Reaction]
+reaction = Heck
+template = 2a
+```
+Recursively loads all template files in <code>$AARONLIB/template_geoms/Heck/2a</code>. Using the directory structure below will allow for selectivity analysis when using the <code>AaronJr results</code> command:
+```
+$AARONLIB/template_geoms/
+  Heck/
+    2a/
+      R/
+        TS1.xyz
+        TS2.xyz
+        TS3.xyz
+        TS4.xyz
+      S/
+        TS1.xyz
+        TS2.xyz
+        TS3.xyz
+        TS4.xyz
+```
+
+=Making changes to the template files=
+[https://github.com/QChASM/AaronTools.py/wiki/Configuration#Substitution See here for substitutions].
+
+[https://github.com/QChASM/AaronTools.py/wiki/Configuration#Mapping See here for ligand mapping]. Note that substitutions to the ligand being mapped are not yet supported, but this will be implemented soon! For now, you can use AaronTools to [https://github.com/QChASM/AaronTools.py/wiki/Command-Line-Scripts#substitute modify the ligand] ahead of time and [https://github.com/QChASM/AaronTools.py/wiki/Adding-Structures-to-your-AaronTools-Library#ligands save it to your personal ligand library].
