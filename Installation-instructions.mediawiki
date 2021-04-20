@@ -30,9 +30,7 @@ Follow [https://docs.microsoft.com/en-us/windows-server/administration/openssh/o
 Follow [https://www.ssh.com/academy/ssh/putty/windows/puttygen these instructions] if using PuTTY.
 
 =Connecting to the FireWorks database server=
-If you installed MongoDB yourself, you may want to go through the [https://docs.mongodb.com/manual/administration/security-checklist/ security checklist] to enable authentication, review access control options, and create an admin user. You may wish to only allow connections from the HPC; if so, [https://docs.mongodb.com/manual/administration/configuration/#std-label-configuration-security IP binding] and [https://docs.mongodb.com/manual/core/security-hardening/#network-hardening network hardening] can be helpful.
-
-<br><b>1.</b> [https://docs.mongodb.com/manual/tutorial/create-users/ Create a user for the FireWorks database], or ask your system administrator to do so for you. For example, using the mongo shell to add a user to a database named 'fireworks' (the <code>mongo</code> command may require additional command line options to authenticate properly):
+<b>1.</b> [https://docs.mongodb.com/manual/tutorial/create-users/ Create a user for the FireWorks database], or ask your system administrator to do so for you. For example, using the mongo shell to add a user to a database named 'fireworks' (the <code>mongo</code> command may require additional command line options to authenticate properly):
 ```bash
 $ mongo
 use fireworks
@@ -63,7 +61,12 @@ $ scp ~/.fireworks/my_launchpad.yaml user@HPC.host.name:~/.fireworks/my_launchpa
 
 <br><b>3.</b> Ensure you can connect to the FireWorks launchpad by running <code>lpad get_wflows</code> on both the machine that will be running AaronJr and the HPC. It may be necessary to first run <code>lpad reset</code> if the database has never been used before. 
 
-<br>
+==Tips for local MongoDB installations==
+It may be prudent to go through the [https://docs.mongodb.com/manual/administration/security-checklist/ security checklist] to enable authentication, review access control options, and create an admin user. 
+
+You may wish to only allow connections from the HPC.
+If so, [https://docs.mongodb.com/manual/administration/configuration/#std-label-configuration-security IP binding] and [https://docs.mongodb.com/manual/core/security-hardening/#network-hardening network hardening] can be helpful.
+
 If you are using your local computer as the MongoDB host and you do not have a permanent IP address or DNS lookup name registered, this bash script may be helpful:
 ```bash
 ssh_client_ip=$(echo $SSH_CLIENT | awk '{ print $1  }')
