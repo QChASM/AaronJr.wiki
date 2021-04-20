@@ -30,7 +30,7 @@ Follow [https://docs.microsoft.com/en-us/windows-server/administration/openssh/o
 Follow [https://www.ssh.com/academy/ssh/putty/windows/puttygen these instructions] if using PuTTY.
 
 =Connecting to the FireWorks database server=
-If you installed MongoDB yourself, you may want to go through the [https://docs.mongodb.com/manual/administration/security-checklist/ security checklist] to enable authentication, review access control options, and create an admin user. You may wish to only allow connections from the HPC; if so [https://docs.mongodb.com/manual/administration/configuration/#std-label-configuration-security this page] and [https://docs.mongodb.com/manual/core/security-hardening/#network-hardening this page] should be helpful.
+If you installed MongoDB yourself, you may want to go through the [https://docs.mongodb.com/manual/administration/security-checklist/ security checklist] to enable authentication, review access control options, and create an admin user. You may wish to only allow connections from the HPC, and [https://docs.mongodb.com/manual/administration/configuration/#std-label-configuration-security IP binding] and [https://docs.mongodb.com/manual/core/security-hardening/#network-hardening network hardening] can be set up.
 
 <br><b>1.</b> [https://docs.mongodb.com/manual/tutorial/create-users/ Create a user for the FireWorks database], or ask your system administrator to do so for you. For example, using the mongo shell to add a user to a database named 'fireworks' (the <code>mongo</code> command may require additional command line options to authenticate properly):
 ```bash
