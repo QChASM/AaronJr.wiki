@@ -92,6 +92,6 @@ These lines would be added to <code>SLURM_qadapter.template</code>:
 #SBATCH --mail_user=$${mail_user}
 ```
 Now, for projects where you DO want to receive these notifications, simply define <code>mail_type=END</code> and <code>mail_user=myemail@something.com</code> in the [Job] section of the configuration file.
-For projects where you DO NOT want to receive these notifications, leave the <code>mail_type</code> and <code>mail_user</code> option=value pairs out of the configuration file entirely.
+For projects where you DO NOT want to receive these notifications, leave the <code>mail_type</code> and <code>mail_user</code> options out of the configuration file entirely.
 
 =Executable templates=
