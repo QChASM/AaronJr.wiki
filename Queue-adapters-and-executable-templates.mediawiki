@@ -1,7 +1,7 @@
 =Queue adapters=
 These are templates that FireWorks uses to request appropriate resources when submitting jobs to the queue. 
 Adapters for various queuing systems are found in the [https://github.com/QChASM/AaronJr/tree/master/templates AaronJr/templates] directory, with names of the form <code>QUEUETYPE_qadpter.template</code>.
-However, these should be checked for accuracy and any unneeded or missing job script directives.
+However, these should be checked for accuracy and any missing job script directives.
 Since we do not have access to every queuing system for testing, we would greatly appreciate any errors found in the template files provided by AaronJr be reported through the Issues tab on GitHub.
 If you need to edit the queue adapter template, you may copy the file to your <code>$AARONLIB/templates</code> folder and make any necessary changes there.
 
@@ -82,4 +82,16 @@ ppn = 24
 wall = 24
 ```
 
-=Executable templates
+==Leaving values undefined==
+It is best to go ahead and put additional job script directives that you may not always use in the queue adapter template.
+If the option is left undefined (i.e.: it is not in your configuration files), the line for that job script directive is removed from the parsed template.
+For example, say you want to receive a notification from the SLURM queue whenever jobs are completed but only for certain projects.
+These lines would be added to <code>SLURM_qadapter.template</code>:
+```bash
+#SBATCH --mail-type=$${mail_type}
+#SBATCH --mail_user=$${mail_user}
+```
+Now, for projects where you DO want to receive these notifications, simply define <code>mail_type=END</code> and <code>mail_user=myemail@something.com</code> in the [Job] section of the configuration file.
+For projects where you DO NOT want to receive these notifications, leave the <code>mail_type</code> and <code>mail_user</code> option=value pairs out of the configuration file entirely.
+
+=Executable templates=
