@@ -115,3 +115,4 @@ All
 
 Crest and xtb
 * cmdline - Generated using options found in the [Theory] section. You can also append your own command line options to the automatically generated string by setting this option in your configuration file.
+* optts - Set to True if [Job]type indicates a transition state should be found, False otherwise. Currently a "dummy value", since xtb does not yet support saddle point optimizations.
