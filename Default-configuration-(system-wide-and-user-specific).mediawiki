@@ -1,0 +1,80 @@
+=System default configuration=
+The system default configuration can be found in <code>AaronTools/config.ini</code>, and defines the built-in workflows available in AaronJr.
+These built-in workflows can be "included" in your AaronJr configuration file and extended as necessary.
+For example, one may use the workflow for TS optimizations (defined in the [Job.TS] section) and append an additional step for higher-level single-points by placing the following in their project's configuration file:
+```python
+[Job]
+include = TS
+5 type = single-point
+```
+Note also that the CrestTS and CrestMinimum workflows already set the executable type for certain steps, so you only need to define the <code>exec_type</code> option for the other steps.
+```python
+# snippet from AaronTools/config.ini
+[Job.CrestMinimum]
+1 type=optimize.changes
+1 exec_type = xtb
+2 type=conformers
+2 exec_type=crest
+3 type=optimize
+4 type=frequencies
+
+# snippet from the project's configuration file
+[Job]
+include = CrestMinimum
+exec_type = gaussian
+```
+The snippets above will use xtb for the relaxation of changed portions of the structure (ie: substitutions and mappings applied to the template file), Crest for conformer generation, and Gaussian for everything else.
+
+=User's default configuration=
+You may find yourself defining the same options over and over again in your project's configuration files.
+If so, defaults can be set in <code>$AARONLIB/config.ini</code>.
+These settings will be automatically used, unless overridden by settings in the project's configuration file.
+Additionally, consider [https://github.com/QChASM/AaronTools.py/wiki/Configuration#Using_functions using functions] to make this file more flexible.
+```python
+# snippet from $AARONLIB/config.ini
+[Job]
+exec_type = gaussian
+nodes = 1
+procs = %{ $ppn * $nodes }
+memory = %{ $procs * 2 }GB
+```
+Above, the default executable type is Guassian. The memory requested is calculated based on the number of processors requested. Now, we only need to set the number of cores/node (<code>ppn</code>) in the project's configuration.
+
+=Example user-defaults configuration=
+Here is the content of the file I have saved as <code>$AARONLIB/config.ini</code> with annotations in the form of <code># comments</code>.
+```
+# remote directory for saving computational input/output files
+remote_dir = /home/%{$HPC:user}/chem/%{$project}/%{$name}
+
+[Theory]
+charge = 0
+multiplicity = 1
+method = b3lyp
+basis = 6-31G(d)
+# options for relaxation of changes
+1 method = PM6
+1 basis = 
+# density fitting option ignored for hybrid functionals
+denfit = 1
+
+[Job]
+exec_type = gaussian
+memory = %{$procs*2}GB
+# some software treats memory limits as mere suggestions
+exec_memory = %{$memory*8//10}GB
+procs = %{$ppn*$nodes}
+nodes = 1
+ppn = 14
+wall = 12
+# options for relaxation of changes
+1 ppn = 2
+1 wall = 2
+
+[HPC]
+user = <my username on supercluster>
+host = <the supercluster's host name>
+transfer_host = <use different host name for file transfer (optional)>
+scratch_dir = /scratch/%{$user}
+queue_type = SLURM
+queue = wheeler_p
+```
