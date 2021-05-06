@@ -72,8 +72,8 @@ wall = 12
 
 [HPC]
 user = <my username on supercluster>
-host = <the supercluster's host name>
-transfer_host = <use different host name for file transfer (optional)>
+host = <supercluster's host name for submitting jobs>
+transfer_host = <supercluster's host name for file transfer (only needed if different from `host`)>
 scratch_dir = /scratch/%{$user}
 queue_type = SLURM
 queue = wheeler_p
