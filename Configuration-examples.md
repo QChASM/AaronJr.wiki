@@ -28,7 +28,7 @@ structure.0 = NCCO
 ppn = 4
 ```
 
-Optimizing urea and thiourea derivatives (produces 2*10*10 = 200 structures).
+Optimizing urea and thiourea derivatives (produces 2\*10\*10 = 200 structures).
 ```
 project = examples
 name = urea_derivatives
