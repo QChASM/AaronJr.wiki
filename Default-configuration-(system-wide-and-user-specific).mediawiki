@@ -61,7 +61,7 @@ denfit = 1
 exec_type = gaussian
 memory = %{$procs*2}GB
 # some software treats memory limits as mere suggestions
-exec_memory = %{$memory*8//10}GB
+exec_memory = %{$procs*16//10}GB
 procs = %{$ppn*$nodes}
 nodes = 1
 ppn = 14
