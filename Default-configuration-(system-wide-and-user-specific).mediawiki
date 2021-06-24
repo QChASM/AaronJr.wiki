@@ -50,7 +50,8 @@ remote_dir = /home/%{$HPC:user}/chem/%{$project}/%{$name}
 charge = 0
 multiplicity = 1
 method = b3lyp
-basis = 6-31G(d)
+basis = !tm 6-31G(d)
+        tm LANL2DZ
 # options for relaxation of changes
 1 method = PM6
 1 basis = 
