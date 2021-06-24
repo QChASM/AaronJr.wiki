@@ -65,17 +65,17 @@ memory = %{$procs*2}GB
 exec_memory = %{$procs*16//10}GB
 procs = %{$ppn*$nodes}
 nodes = 1
-ppn = 14
+ppn = 12
 wall = 12
 # options for relaxation of changes
 1 ppn = 2
 1 wall = 2
 
 [HPC]
-user = <my username on supercluster>
+user = <username for supercluster>
 host = <supercluster's host name for submitting jobs>
 transfer_host = <supercluster's host name for file transfer (only needed if different from `host`)>
 scratch_dir = /scratch/%{$user}
 queue_type = SLURM
-queue = wheeler_p
+queue = batch
 ```
