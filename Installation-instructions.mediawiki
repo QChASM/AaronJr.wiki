@@ -1,3 +1,7 @@
+Typically, AaronJr will be run on one machine which then accesses some (remote) HPC resource to run calculations.
+
+[Need a diagram showing the machine runnning AaronJr and the HPC resource and what is installed on each]
+
 = Installing dependencies =
 * Follow [https://github.com/QChASM/AaronTools.py/wiki/Installation AaronTools installation] or simply <code>pip install "AaronTools[extra]"</code>. Be sure to also create your $AARONLIB directory and add any necessary environmental variables, as described [https://github.com/QChASM/AaronTools.py/wiki/Installation#Set_up_environment here (Linux/Mac)] or [https://github.com/QChASM/AaronTools.py/wiki/Installation#environment-setup here (Windows)].
 * [https://jinja.palletsprojects.com/en/2.11.x/ Jinja2]: <code>pip install Jinja2</code> for script template handling (only need to run this command if not using "[extra]" flag to install AaronTools via pip)
