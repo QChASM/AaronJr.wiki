@@ -87,6 +87,7 @@ On the remote HPC, save this script to a file (making sure you edit with the cor
 
 =Installing AaronJr=
 1. Clone Git repository
+ cd ~/QChASM
  git clone https://github.com/QChASM/AaronJr.git
 
 2. Configure queue adapters
