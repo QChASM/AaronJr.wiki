@@ -82,3 +82,10 @@ echo "host: mongodb://username:password@${ssh_client_ip}:27017/fireworks" > $HOM
 echo "uri_mode: true" >> $HOME/.fireworks/my_launchpad.yaml
 ```
 On the remote HPC, save this script to a file (making sure you edit with the correct username, password, and database name) <code>chmod 600 /path/to/script.sh</code>, and add <code>source /path/to/script.sh</code> to your <code>~/.bashrc</code> or similar. It will update the YAML file with your local machine's IP address every time you log in to the remote host.
+
+=Installing AaronJr=
+1. Clone Git repository
+ git clone https://github.com/QChASM/AaronJr.git
+2. ???
+3. Run simple test
+ ???
