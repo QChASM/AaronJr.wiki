@@ -1,6 +1,7 @@
 Typically, AaronJr will be run on one machine which then accesses some (remote) HPC resource to run calculations.
 
  [diagram showing the machine runnning AaronJr and the HPC resource and what is installed on each]
+ For example, the instructions below imply that Fireworks must be installed on both the local machine and HPC resource (below it says to test lpad on both)
 
 = Installing dependencies =
 * Follow [https://github.com/QChASM/AaronTools.py/wiki/Installation AaronTools installation] or simply <code>pip install "AaronTools[extra]"</code>. Be sure to also create your $AARONLIB directory and add any necessary environmental variables, as described [https://github.com/QChASM/AaronTools.py/wiki/Installation#Set_up_environment here (Linux/Mac)] or [https://github.com/QChASM/AaronTools.py/wiki/Installation#environment-setup here (Windows)].
