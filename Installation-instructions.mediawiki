@@ -7,12 +7,17 @@ Below, we assume the former, as depicted below.
  Remote Machine: FireWorks, QM packages (Gaussian, ORCA, etc)
 
 = Installing dependencies =
+== On machine running AaronJr ==
 * Follow [https://github.com/QChASM/AaronTools.py/wiki/Installation AaronTools installation] or simply <code>pip install "AaronTools[extras]"</code>. Be sure to also create your $AARONLIB directory and add any necessary environmental variables, as described [https://github.com/QChASM/AaronTools.py/wiki/Installation#Set_up_environment here (Linux/Mac)] or [https://github.com/QChASM/AaronTools.py/wiki/Installation#environment-setup here (Windows)].
 * [https://jinja.palletsprojects.com/en/2.11.x/ Jinja2]: <code>pip install Jinja2</code> for script template handling (only need to run this command if not using "[extras]" flag to install AaronTools via pip)
 * [https://www.paramiko.org/ Paramiko]: <code>pip install paramiko</code> for file transfer tasks and communicating with a remote HPC
 * [https://matplotlib.org/ Matplotlib]: <code>pip install matplotlib</code> (optional for most tasks, but required to use <code>AaronJr plot</code> command)
-* [https://materialsproject.github.io/fireworks/installation.html FireWorks]: <code>pip install FireWorks</code> Needs to be installed on both the computer that will be running AaronJr and the HPC responsible for running the jobs.
+* [https://materialsproject.github.io/fireworks/installation.html FireWorks]: <code>pip install FireWorks</code>
 * [https://www.mongodb.com/ MongoDB]: You can either set up locally or via a cloud provider. Details on how to connect using AaronJr are below.
+* Tkinter?
+
+== On remote HPC resource ==
+* [https://materialsproject.github.io/fireworks/installation.html FireWorks]: <code>pip install FireWorks</code>
 
 = Connecting with a remote HPC =
 Set up SSH public key authentication and ensure you can SSH into the HPC without providing a password. Do not set a passphrase when creating your key pair (if this is an issue for you, let us know and we will add support for password authentication or public key with passphrase authentication).
