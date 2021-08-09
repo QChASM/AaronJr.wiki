@@ -31,10 +31,7 @@ $ ssh-copy-id -i ~/.ssh/id_rsa username@HPC.host.name
 ```
 If <code>ssh-copy-id</code> does not work, you can add your public key to the remote computer's list of authorized keys manually.
 ```bash
-$ scp ~/.ssh/id_rsa.pub username@HPC.host.name:/home/user/.ssh/add_this_key.pub
-$ ssh user@HPC.host.name
-$ cat ~/.ssh/add_this_key.pub >> ~/.ssh/authorized_keys
-$ rm ~/.ssh/add_this_key.pub
+$ cat ~/.ssh/id_rsa.pub | ssh username@HPC.host.name 'cat >> ~/.ssh/authorized_keys
 ```
 
 ==Windows== 
