@@ -3,8 +3,11 @@ Alternatively, AaronJr can run on the HPC resource itself.
 Below, we assume the former, as depicted below.
 
  [diagram showing the machine runnning AaronJr and the HPC resource and what is installed on each]
- Local Machine: AaronJr, AaronTools, jinja2, paramiko, FireWorks, [MatPlotLib]
+ Local Machine: AaronJr, AaronTools, MongoDB, jinja2, paramiko, FireWorks, [MatPlotLib]
  Remote Machine: FireWorks, QM packages (Gaussian, ORCA, etc)
+
+Another option is to use a cloud provider for MongoDB, in which case MongoDB would not need to be installed on the local machine.
+This option, which makes it easy to test out AaronJr, is discussed more below.
 
 = Installing dependencies =
 == On machine running AaronJr ==
